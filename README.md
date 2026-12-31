@@ -1,6 +1,6 @@
-# PVWBA
+# PVWBA · Viewport-adaptive 360° video streaming
 
-**Predictive Viewport-Weighted Bit Allocation** is a JavaScript library for tiled 360° video. Give it a viewer’s recent yaw and pitch samples, a table of encoded sizes and reconstruction errors, and a byte limit. It returns one rendition per tile for the next half second.
+**Predictive Viewport-Weighted Bit Allocation** is a JavaScript library for allocating bits across 360° video tiles. It includes an HEVC (H.265) encoder pipeline, a Media over QUIC (MoQ) relay example and a WebCodecs player. Give it a viewer’s recent yaw and pitch samples, a table of encoded sizes and reconstruction errors, and a byte limit. It returns one rendition per tile for the next half second.
 
 The whole sphere stays available. Two viewers at the same point in a recording can spend their budgets on different parts of the scene. The encoder measures how much extra detail a rendition preserves. The selector uses the viewer’s motion to estimate where that detail will be visible.
 
@@ -81,6 +81,10 @@ Each row covers 4,800 paired views. Rates combine measured payloads with modeled
 
 This 1 Mb/s example shows a separate pan. Across the scored paths at that budget, the average gain was smaller and the four stress paths together had 10.2% higher error. See [methodology and per-path data](benchmarks/README.md).
 
+## How much does viewport prediction help?
+
+At 2 Mb/s, using motion history lowered pooled error by **30.9%** compared with running the same tile selector on the last known direction alone. The median path gain was 12.7%. Two sustained turns drove most of the pooled gain. See the [prediction and guide experiments](benchmarks/ablations.md) for all four budgets, including where prediction hurt.
+
 ## Why 32 tiles?
 
 The default 8 × 4 layout gave the lowest pooled error of the four grids tested at each budget. At 1 Mb/s its advantage over eight tiles was only 0.93%, and eight tiles won 14 of their 24 head-to-head comparisons. Finer grids cost more in headers, keyframes and decoder instances. The [grid study](docs/grid-study.md) covers 8, 32, 50 and 128 tiles.
@@ -92,10 +96,15 @@ The default 8 × 4 layout gave the lowest pooled error of the four grids tested 
 | `npm test` | Unit tests for the library and local player, plus verification of stored scores |
 | `npm run benchmark` | Replay the 32-tile decisions at 1.5, 2 and 3 Mb/s against decoded measurements |
 | `npm run grids` | Check all four grids, including the 1 Mb/s comparison |
+| `node benchmarks/ablations.mjs` | Compare motion history and four spatial error estimates against three simpler alternatives |
 | `npm run test:stream` | Exercise the publisher and relay after installing the server dependencies |
 | `python3 -B encoder/test.py` | Test encoding and packaging with the encoder prerequisites |
 
 See [Contributing](CONTRIBUTING.md) and the [style guide](STYLE_GUIDE.md) for change and testing conventions.
+
+## Citation
+
+Use the [software citation](CITATION.cff) and record the exact commit and configuration used in your experiment.
 
 ## License and credits
 

@@ -11,6 +11,8 @@ At a nominal **2 Mb/s**, the 32-tile selector reduced pooled viewport luma mean 
 
 Positive values favor tiles. The stress subset includes rapid rotations and extreme pitch changes. The experiment covers one ten-second recording with simulated motion. It measures decoded pixel error. It cannot establish perceptual quality, equivalent bitrate savings or performance on a cellular network.
 
+See [prediction and guide experiments](ablations.md) for three comparisons that keep the same underlying HEVC tile encodes.
+
 ## Check the numbers
 
 Run both commands from the repository root with Node.js 24. Neither requires an encoder, decoder or network connection.

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use PVWBA or its benchmarks, cite this software and record the commit you tested."
+type: software
+title: "PVWBA — Predictive Viewport-Weighted Bit Allocation for 360° Video"
+authors:
+  - family-names: Ritter
+    given-names: Burke
+repository-code: "https://github.com/britter16/pvwba"
+abstract: >-
+  A JavaScript selector for viewport-adaptive 360-degree video streaming.
+  PVWBA combines pose history, measured reconstruction error and encoded
+  byte costs to choose one rendition of every tile. Includes an HEVC
+  encoder pipeline, a Media over QUIC relay example and replayable benchmarks.
+keywords:
+  - 360-degree video
+  - viewport prediction
+  - rate-distortion optimization
+  - tiled streaming
+  - HEVC
+  - Media over QUIC
+  - WebCodecs
+license: Apache-2.0
