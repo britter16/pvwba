@@ -1,0 +1,37 @@
+{
+  "name": "pvwba",
+  "version": "1.0.0",
+  "description": "Predictive viewport-weighted bit allocation for tiled 360° video.",
+  "license": "Apache-2.0",
+  "author": "Burke Ritter",
+  "repository": "github:britter16/pvwba",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./js/index.mjs",
+    "./guide.bin": "./media/ski/guide.bin"
+  },
+  "files": [
+    "js/index.mjs",
+    "js/selector.mjs",
+    "js/projection.mjs",
+    "media/ski/guide.bin",
+    "examples/select.mjs",
+    "docs/selector.md",
+    "NOTICE",
+    "THIRD_PARTY.md"
+  ],
+  "scripts": {
+    "example": "node examples/select.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs player/*.test.mjs && node benchmarks/verify.mjs",
+    "benchmark": "node benchmarks/verify.mjs --replay",
+    "grids": "node benchmarks/grids.mjs",
+    "stream": "node server/index.mjs",
+    "relay": "node server/relay.mjs",
+    "test:stream": "npm test --prefix server",
+    "dev": "node server/local.mjs"
+  }
+}

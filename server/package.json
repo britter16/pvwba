@@ -1,0 +1,21 @@
+{
+  "name": "pvwba-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "PVWBA tiled HEVC publisher over MoQ Lite and QMux",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs"
+  },
+  "dependencies": {
+    "@moq/net": "0.22.3",
+    "@moq/qmux": "0.4.1",
+    "esbuild": "0.28.2",
+    "ws": "8.23.4"
+  }
+}

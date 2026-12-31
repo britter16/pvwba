@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>PVWBA · MoQ player</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><span>PVWBA</span> MoQ player</h1>
+        <small>MoQ Lite 07 &nbsp; / &nbsp; QMux over WebSocket</small>
+      </header>
+      <p>
+        Predictive Viewport-Weighted Bit Allocation for 360° video. A publisher sends a prerecorded
+        10-second loop at 20 fps.
+      </p>
+      <div class="stage">
+        <canvas
+          id="screen"
+          width="960"
+          height="540"
+          tabindex="0"
+          aria-label="Panorama. Drag or use arrow keys to pan. Home resets the view."
+        ></canvas>
+        <span class="badge" id="mode">Ready</span><span class="badge" id="heading"></span>
+        <div id="prompt">Start playback to view the panorama</div>
+      </div>
+      <div class="controls">
+        <button type="button" id="play">Play HEVC</button>
+        <button type="button" id="monitor">Test transport</button>
+        <button type="button" id="stop" disabled>Stop</button>
+        <button type="button" id="reset">Recenter</button>
+        <label><input type="checkbox" id="grid" /> Tile grid</label>
+      </div>
+      <div class="budget" role="radiogroup" aria-labelledby="budget-label">
+        <div class="row">
+          <span id="budget-label">Budget (Mb/s)</span>
+          <small id="applied" role="status"></small>
+        </div>
+        <label><input type="radio" name="budget" value="1.5" /><span>1.5</span></label>
+        <label><input type="radio" name="budget" value="2" checked /><span>2</span></label>
+        <label><input type="radio" name="budget" value="3" /><span>3</span></label>
+        <label><input type="radio" name="budget" value="5" /><span>5</span></label>
+        <label><input type="radio" name="budget" value="10" /><span>10</span></label>
+      </div>
+      <p id="status" role="status">
+        Drag or use the arrow keys to pan. Transport mode shows the received tile allocation without
+        decoding video.
+      </p>
+      <noscript>JavaScript is required to play a MoQ stream.</noscript>
+      <section aria-label="Playback settings">
+        <fieldset id="settings">
+          <legend>Playback settings</legend>
+          <label
+            >Playout target
+            <select id="delay">
+              <option value="175">175 ms</option>
+              <option value="235" selected>235 ms</option>
+              <option value="320">320 ms</option>
+            </select>
+          </label>
+          <label
+            >Mosaic
+            <select id="width">
+              <option value="1280">1280 × 640</option>
+              <option value="2560" selected>2560 × 1280</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="reserve" /> Reserve 18%</label>
+        </fieldset>
+        <aside>
+          <div class="row">
+            <h2 id="layout">Tile allocation</h2>
+            <small id="selection"></small>
+          </div>
+          <canvas
+            id="map"
+            width="960"
+            height="480"
+            tabindex="0"
+            aria-label="Tile allocation. Tap to look there, drag the white outline, or use arrow keys. Home recenters."
+          ></canvas>
+          <div class="map-key"><span>Fewer bits</span><span>More bits</span></div>
+          <small class="map-hint">Drag the white outline or tap anywhere to look around.</small>
+        </aside>
+      </section>
+      <div class="row">
+        <h2>Session metrics</h2>
+        <button id="save" disabled>Save JSON</button>
+      </div>
+      <dl>
+        <div>
+          <dt>HEVC media</dt>
+          <dd id="rate">—</dd>
+        </div>
+        <div>
+          <dt>Playback</dt>
+          <dd id="fps">—</dd>
+        </div>
+        <div>
+          <dt>p95 arrival</dt>
+          <dd id="arrival">—</dd>
+        </div>
+        <div>
+          <dt>p95 draw age</dt>
+          <dd id="age">—</dd>
+        </div>
+        <div>
+          <dt>Within 350 ms</dt>
+          <dd id="confirmed">—</dd>
+        </div>
+        <div>
+          <dt>Fallback groups</dt>
+          <dd id="fallback">—</dd>
+        </div>
+        <div>
+          <dt>Missing ticks</dt>
+          <dd id="missing">—</dd>
+        </div>
+        <div>
+          <dt>First draw</dt>
+          <dd id="join">—</dd>
+        </div>
+      </dl>
+      <footer>
+        <p>
+          Age runs from the scheduled source tick to the browser’s draw submission. The 350 ms count
+          includes a clock margin. Media rate excludes framing, guide and control messages.
+        </p>
+        <p>
+          HEVC (H.265) playback requires WebCodecs and one decoder per tile. Each selection may
+          reveal viewing direction to the publisher. Leaving this tab stops the session.
+        </p>
+        <p>
+          Included footage adapted from
+          <a href="https://commons.wikimedia.org/wiki/File:360_SKIING_MAY_2019.webm"
+            >360 SKIING MAY 2019</a
+          >
+          by Medical News Minute,
+          <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Trimmed, muted,
+          tiled, re-encoded and reprojected.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

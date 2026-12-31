@@ -1,0 +1,15 @@
+/dist/
+/node_modules/
+/coverage/
+.env
+.env.*
+*.log
+*.pem
+*.key
+.DS_Store
+**/node_modules/
+**/__pycache__/
+*.pyc
+/media/*
+!/media/ski/
+/.venv/

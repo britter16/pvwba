@@ -1,0 +1,28 @@
+name: Verify PVWBA
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm run example
+      - run: npm test
+      - run: npm run benchmark
+      - run: npm run grids
+      - run: npm ci --prefix server
+      - run: npm run test:stream
+      - name: Prepare encoder dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r encoder/requirements.txt
+      - run: .venv/bin/python encoder/test.py
